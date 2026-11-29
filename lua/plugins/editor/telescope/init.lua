@@ -128,19 +128,21 @@ return {
               actions.move_selection_better(prompt_bufnr)
             end,
 
-            -- ignore shortcuts for lsp pickers
-            ["<c-h>"] = { " !mock !_test.go ", type = "command" },
-
+            -- ignore mocks, tests, vendor
             -- putting it on 'extensions' not working
-            ["<C-s-h>"] = function(prompt_bufnr)
-              require("telescope-live-grep-args.actions").quote_prompt {
-                postfix = " -g !*mock* -g !*_test.go -g !*vendor*",
-              }(prompt_bufnr)
-            end,
-            ["<M-C-H>"] = function(prompt_bufnr)
-              require("telescope-live-grep-args.actions").quote_prompt {
-                postfix = " -g !*mock* -g !*_test.go -g !*vendor*",
-              }(prompt_bufnr)
+            ["<c-h>"] = function(prompt_bufnr)
+              local picker = require("telescope.actions.state").get_current_picker(prompt_bufnr)
+
+              -- live grep args: prompt is parsed as rg args
+              if picker.prompt_title == "Live Grep (Args)" then
+                require("telescope-live-grep-args.actions").quote_prompt {
+                  postfix = " -g !*mock* -g !*_test.go -g !*vendor*",
+                }(prompt_bufnr)
+                return
+              end
+
+              -- others (files, lsp, etc): prompt is fzf syntax
+              vim.api.nvim_feedkeys(" !mock !_test.go ", "n", false)
             end,
 
             -- refine
