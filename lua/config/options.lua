@@ -4,6 +4,8 @@
 
 local opt = vim.opt
 
+vim.g.lazyvim_picker = "telescope"
+
 -- Disable autoformat
 vim.g.autoformat = false
 

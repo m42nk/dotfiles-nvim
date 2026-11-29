@@ -4,14 +4,19 @@ return {
     -- version = "~v0.2.1",
     keys = {
       -- stylua: ignore
-      { "<c-p>", function() require("plugins.editor.telescope.utils").find_files() end, desc = "Find Files (root dir)" },
+      { "<c-p>", require("plugins.editor.telescope.utils").find_files(), desc = "Find Files (root dir)" },
       { "<leader>/", false },
       { "<leader><space>", false },
+
+      -- owned by telescope-live-grep-args
+      { "<leader>fg", false },
+      { "<leader>sg", false },
+      { "<leader>sw", false, mode = { "n", "x" } },
       { "<leader>bs", LazyVim.pick "buffers", desc = "Buffers" },
       {
         "<leader>fL",
         function()
-          require("plugins.editor.telescope.utils").lazyvim_tree()
+          require("plugins.editor.telescope.utils").lazyvim_tree()()
         end,
         desc = "LazyVim files (Neo-tree)",
       },
@@ -19,21 +24,21 @@ return {
       {
         "<leader>fd",
         function()
-          require("plugins.editor.telescope.utils").global_todo_files()
+          require("plugins.editor.telescope.utils").global_todo_files()()
         end,
         desc = "Find global TODO files",
       },
       {
         "<leader>fl",
         function()
-          require("plugins.editor.telescope.utils").lazyvim_files()
+          require("plugins.editor.telescope.utils").lazyvim_files()()
         end,
         desc = "LazyVim files (Telescope)",
       },
       {
         "<leader>sG",
         function()
-          require("plugins.editor.telescope.utils").live_grep()
+          require("plugins.editor.telescope.utils").live_grep()()
         end,
         desc = "Grep (Root Dir)",
       },
